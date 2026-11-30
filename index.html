@@ -36,6 +36,36 @@
       .hero-slide.is-active { opacity: 1; pointer-events: auto; }
     </style>
   <link rel="stylesheet" href="site-footer.css" />
+  <style>
+    /* Daily module: native disclosure navigation works without JavaScript. */
+    .mp-routine { border-bottom: 1px solid #ded7cc; padding: 56px 20px; }
+    .mp-routine-inner { max-width: 1184px; margin: auto; }
+    .mp-routine-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+    .mp-routine-kicker { margin: 0 0 12px; font-size: .875rem; letter-spacing: .12em; color: #675444; }
+    .mp-routine h2 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 500; line-height: 1.15; letter-spacing: -.04em; }
+    .mp-routine-intro { max-width: 410px; margin: 0; font-size: 1rem; line-height: 1.65; color: #57534e; }
+    .mp-routine-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+    .mp-routine details { min-width: 0; border: 1px solid #d5cec3; background: #faf9f6; }
+    .mp-routine summary { display: flex; align-items: center; gap: 16px; min-height: 96px; padding: 20px; cursor: pointer; list-style: none; }
+    .mp-routine summary::-webkit-details-marker { display: none; }
+    .mp-routine summary::after { content: '+'; margin-left: auto; font-size: 1.5rem; font-weight: 400; }
+    .mp-routine details[open] summary::after { content: '−'; }
+    .mp-routine details[open] summary { border-bottom: 1px solid #ded7cc; }
+    .mp-routine summary:hover, .mp-routine summary:focus-visible { background: #eeebe5; }
+    .mp-routine summary:focus-visible, .mp-routine a:focus-visible { outline: 2px solid #5b4939; outline-offset: 3px; }
+    .mp-routine-icon { flex: 0 0 32px; width: 32px; height: 32px; color: #74604e; }
+    .mp-routine-label { display: block; font-size: 1.125rem; font-weight: 500; line-height: 1.35; }
+    .mp-routine-count { display: block; margin-top: 5px; color: #57534e; font-size: .875rem; }
+    .mp-routine ul { list-style: none; margin: 0; padding: 8px 20px 12px; }
+    .mp-routine li + li { border-top: 1px solid #e7e2d9; }
+    .mp-routine li a { display: flex; align-items: center; min-height: 48px; padding: 12px 0; color: #292721; font-size: 1rem; line-height: 1.4; text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+    .mp-routine li a:hover { color: #675444; }
+    .mp-routine-note { margin: 24px 0 0; color: #57534e; font-size: .875rem; line-height: 1.65; }
+    .mp-routine-note a { display: inline-block; color: #292721; text-decoration: underline; text-underline-offset: 4px; }
+    @media (min-width: 640px) { .mp-routine { padding: 64px 32px; } }
+    @media (min-width: 1024px) { .mp-routine { padding: 72px 48px; } }
+    @media (max-width: 639px) { .mp-routine-grid { grid-template-columns: minmax(0, 1fr); } .mp-routine summary { min-height: 88px; padding: 18px; } }
+  </style>
 </head>
   <body id="page-top" class="bg-cream font-sans text-ink antialiased">
     <!-- Announcement bar -->
@@ -103,6 +133,60 @@
           <p class="py-5 text-center text-[10px] font-medium tracking-[0.13em]">FOR CATS &amp; DOGS</p>
           <p class="py-5 text-center text-[10px] font-medium tracking-[0.13em]">DESIGNED TO LAST</p>
           <p class="py-5 text-center text-[10px] font-medium tracking-[0.13em]">SHIPPED WITH CARE</p>
+        </div>
+      </section>
+
+      <!-- Daily module 2026-11-30: browse existing design previews by everyday routine. -->
+      <section id="explore-designs" class="mp-routine" aria-labelledby="routine-title">
+        <div class="mp-routine-inner">
+          <div class="mp-routine-heading">
+            <div><p class="mp-routine-kicker">EXPLORE BY ROUTINE</p><h2 id="routine-title">Find your everyday moment.</h2></div>
+            <p class="mp-routine-intro">From mealtime to a favourite resting spot. Open a category to explore the designs.</p>
+          </div>
+          <div class="mp-routine-grid">
+            <details>
+              <summary><svg class="mp-routine-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 13h24l-3 12H7L4 13Z"/><path d="M3 13h26M12 5v3m8-3v3" stroke-linecap="round"/></svg><span><span class="mp-routine-label">Mealtime</span><span class="mp-routine-count">Bowls &amp; feeding designs</span></span></summary>
+              <ul>
+                <li><a href="meowpals-kindred-feeding-bowl.html">Kindred Feeding Bowl</a></li>
+                <li><a href="design-bloom-lick-feeder.html">Bloom Lick Feeder</a></li>
+                <li><a href="purrpress-bloom.html">PurrPress Bloom™</a></li>
+              </ul>
+            </details>
+            <details>
+              <summary><svg class="mp-routine-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M6 11c9 0 15 6 15 15M11 6c0 9 6 15 15 15M8 24 24 8"/></svg><span><span class="mp-routine-label">Play &amp; rest</span><span class="mp-routine-count">Toys, scratchers &amp; cosy spaces</span></span></summary>
+              <ul>
+                <li><a href="meowpals-switch-flutter-wand.html">Switch &amp; Flutter Wand</a></li>
+                <li><a href="meowpals-six-piece-bell-ball-set.html">Six-Piece Bell Ball Set</a></li>
+                <li><a href="meowpals-wave-scratch-lounge.html">Wave Scratch Lounge</a></li>
+                <li><a href="meowpals-tunnel-to-nest.html">Tunnel-to-Nest</a></li>
+                <li><a href="meowpals-zip-off-cloud-mat.html">Zip-Off Cloud Mat</a></li>
+                <li><a href="design-drawer-scratch-pad.html">Drawer Scratch Pad</a></li>
+                <li><a href="design-modular-cat-living.html">Modular Cat Living — Neutral</a></li>
+                <li><a href="design-pastel-cat-living.html">Modular Cat Living — Pastel</a></li>
+              </ul>
+            </details>
+            <details>
+              <summary><svg class="mp-routine-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 12h16l2 15H6l2-15ZM12 12V8a4 4 0 0 1 8 0v4" stroke-linejoin="round"/><path d="m12 20 3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="mp-routine-label">A cleaner home</span><span class="mp-routine-count">Litter care &amp; clean-up designs</span></span></summary>
+              <ul>
+                <li><a href="meowpals-loop-lift-bags.html">Loop &amp; Lift Bags</a></li>
+                <li><a href="meowpals-soft-scoop.html">Soft-Scoop</a></li>
+                <li><a href="meowpals-corner-kind-brush.html">Corner Kind Brush</a></li>
+                <li><a href="meowpals-re-loop-hair-remover.html">Re-Loop Hair Remover</a></li>
+                <li><a href="meowpals-fresh-room-kit.html">Fresh Room Kit</a></li>
+                <li><a href="meowpals-quiet-entry-litter-box.html">Quiet-Entry Litter Box</a></li>
+                <li><a href="meowpals-catch-carry-mat.html">Catch &amp; Carry Mat</a></li>
+                <li><a href="design-pull-pick-bags.html">Pull &amp; Pick Clean-up Bags</a></li>
+              </ul>
+            </details>
+            <details>
+              <summary><svg class="mp-routine-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="7" width="24" height="7" rx="3"/><path d="M7 14v11m4-11v11m5-11v11m5-11v11m4-11v11" stroke-linecap="round"/></svg><span><span class="mp-routine-label">Grooming time</span><span class="mp-routine-count">Brush &amp; comb designs</span></span></summary>
+              <ul>
+                <li><a href="meowpals-cloud-release-comb.html">Cloud-Release Comb</a></li>
+                <li><a href="meowpals-press-clear-brush.html">Press-Clear Brush</a></li>
+              </ul>
+            </details>
+          </div>
+          <p class="mp-routine-note">Design previews — not available for purchase yet. Final specifications, pricing and delivery details will be confirmed before launch. <a href="order-guide.html">Read our ordering guide</a>.</p>
         </div>
       </section>
 
