@@ -20,6 +20,19 @@
   .catalog-empty p { font-size: 1rem; line-height: 1.7; color: #57534e; }
   @media (max-width: 480px) { .catalog-search-row { flex-wrap: wrap; } .catalog-search input { flex-basis: 100%; } }
 </style>
+
+<style>
+  /* Daily module 2026-12-04: saved designs, scoped to this catalog. */
+  .catalog-saved { margin-top: 24px; padding-top: 24px; border-top: 1px solid #ded7cc; }
+  .catalog-saved h3 { font-size: 1rem; margin: 0 0 12px; }
+  .catalog-saved-actions { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+  .catalog-saved-actions span { font-size: .875rem; font-weight: 500; }
+  .catalog-saved p { font-size: .875rem; line-height: 1.6; color: #57534e; margin: 12px 0 0; max-width: 760px; }
+  .catalog-save-button { display: block; min-height: 48px; margin-top: 20px; padding: 12px 18px; border: 1px solid #898173; border-radius: 0; background: transparent; color: #292721; font: inherit; font-size: .875rem; cursor: pointer; }
+  .catalog-save-button[data-saved="true"] { background: #292721; border-color: #292721; color: #fff; }
+  #catalog-saved-toggle[aria-pressed="false"] { background: transparent; color: #292721; }
+  .catalog-save-button:focus-visible { outline: 2px solid #675444; outline-offset: 4px; }
+</style>
 </head><body id="page-top"><header class="shell header"><a class="wordmark" href="/">MAOPAPA</a><nav aria-label="Main navigation"><a href="/#shop">SHOP ESSENTIALS</a><a href="/design-collection.html">MEOWPALS COLLECTION</a></nav></header><main><section class="shell collection-intro"><p class="eyebrow">MEOWPALS / THE DESIGN COLLECTION</p><h1>Little rituals.<br>A little more joy.</h1><p class="intro">Twenty thoughtful designs for meals, grooming, play and a calmer home.</p><p class="status">Design previews · Not available for purchase yet.</p></section>
 <!-- Daily module 2026-12-01: search the existing design collection. -->
 <section id="catalog-search" class="shell catalog-search" aria-labelledby="catalog-search-title" hidden>
@@ -33,6 +46,14 @@
     <p id="catalog-search-hint" class="catalog-search-hint">Browse the 20 designs in this collection. Search filters this page only.</p>
     <p id="catalog-result-count" class="catalog-search-count" role="status" aria-live="polite" aria-atomic="true">20 designs</p>
   </form>
+  <div id="saved-designs" class="catalog-saved" aria-labelledby="catalog-saved-title">
+    <h3 id="catalog-saved-title">Keep your favorite ideas close.</h3>
+    <div class="catalog-saved-actions">
+      <button id="catalog-saved-toggle" type="button" aria-pressed="false" aria-controls="catalog-results">Saved designs only</button>
+      <span id="catalog-saved-count">0 saved</span>
+    </div>
+    <p id="catalog-storage-note">Saved only in this browser on this website. No account, server storage or cross-device sync. Clearing browser data removes your saved list.</p>
+  </div>
 </section>
 <section id="catalog-results" class="shell design-grid" aria-label="All 20 design products"><article class="design-card"><a href="/meowpals-kindred-feeding-bowl.html"><div class="design-image"><img src="/meowpals-feeding-bowl.webp" alt="Kindred Feeding Bowl Meowpals product concept" loading="lazy" width="1024" height="1024"></div><p class="eyebrow">EAT &amp; DRINK</p><h3>Kindred Feeding Bowl</h3><p>Low, whisker-friendly ceramic with a washable silicone edge and a calm, stable footprint.</p><span class="detail-link">VIEW DETAILS →</span></a></article><article class="design-card"><a href="/meowpals-loop-lift-bags.html"><div class="design-image"><img src="/meowpals-waste-bag.webp" alt="Loop &amp; Lift Bags Meowpals product concept" loading="lazy" width="1024" height="1024"></div><p class="eyebrow">CLEAN</p><h3>Loop &amp; Lift Bags</h3><p>Compostable refill rolls in a reusable dispenser for everyday walks or automatic litter boxes.</p><span class="detail-link">VIEW DETAILS →</span></a></article><article class="design-card"><a href="/meowpals-soft-scoop.html"><div class="design-image"><img src="/meowpals-litter-scoop.webp" alt="Soft-Scoop Meowpals product concept" loading="lazy" width="1024" height="1024"></div><p class="eyebrow">LITTER CARE</p><h3>Soft-Scoop</h3><p>A wide, precise scoop with a soft-touch grip—made to make daily litter care feel lighter.</p><span class="detail-link">VIEW DETAILS →</span></a></article><article class="design-card"><a href="/meowpals-corner-kind-brush.html"><div class="design-image"><img src="/meowpals-cleaning-brush.webp" alt="Corner Kind Brush Meowpals product concept" loading="lazy" width="1024" height="1024"></div><p class="eyebrow">LITTER CARE</p><h3>Corner Kind Brush</h3><p>Rounded bristles reach litter-box edges without scratching, while the handle hangs neatly away.</p><span class="detail-link">VIEW DETAILS →</span></a></article><article class="design-card"><a href="/meowpals-switch-flutter-wand.html"><div class="design-image"><img src="/meowpals-teaser-wand.webp" alt="Switch &amp; Flutter Wand Meowpals product concept" loading="lazy" width="1024" height="1024"></div><p class="eyebrow">PLAY</p><h3>Switch &amp; Flutter Wand</h3><p>A soft-grip teaser wand with three feather refills so play can stay fresh and low-waste.</p><span class="detail-link">VIEW DETAILS →</span></a></article><article class="design-card"><a href="/meowpals-cloud-release-comb.html"><div class="design-image"><img src="/meowpals-self-cleaning-comb.webp" alt="Cloud-Release Comb Meowpals product concept" loading="lazy" width="1024" height="1024"></div><p class="eyebrow">COAT CARE</p><h3>Cloud-Release Comb</h3><p>A gentle self-cleaning comb with a push plate that clears collected fur in one motion.</p><span class="detail-link">VIEW DETAILS →</span></a></article><article class="design-card"><a href="/meowpals-re-loop-hair-remover.html"><div class="design-image"><img src="/meowpals-reusable-hair-remover.webp" alt="Re-Loop Hair Remover Meowpals product concept" loading="lazy" width="1024" height="1024"></div><p class="eyebrow">HOME CLEAN</p><h3>Re-Loop Hair Remover</h3><p>A reusable sofa and clothing companion with a washable edge and easy-release tray.</p><span class="detail-link">VIEW DETAILS →</span></a></article><article class="design-card"><a href="/meowpals-fresh-room-kit.html"><div class="design-image"><img src="/meowpals-deodorizing-kit.webp" alt="Fresh Room Kit Meowpals product concept" loading="lazy" width="1024" height="1024"></div><p class="eyebrow">HOME CLEAN</p><h3>Fresh Room Kit</h3><p>A refill-ready pet-safe cleaning set with a gentle spray and washable cloths for shared spaces.</p><span class="detail-link">VIEW DETAILS →</span></a></article><article class="design-card"><a href="/meowpals-wave-scratch-lounge.html"><div class="design-image"><img src="/meowpals-scratcher.webp" alt="Wave Scratch Lounge Meowpals product concept" loading="lazy" width="1024" height="1024"></div><p class="eyebrow">PLAY &amp; REST</p><h3>Wave Scratch Lounge</h3><p>A sculptural recycled-cardboard scratcher that gives claws a place to stretch and settle.</p><span class="detail-link">VIEW DETAILS →</span></a></article><article class="design-card"><a href="/meowpals-tunnel-to-nest.html"><div class="design-image"><img src="/meowpals-tunnel-bed.webp" alt="Tunnel-to-Nest Meowpals product concept" loading="lazy" width="1024" height="1024"></div><p class="eyebrow">PLAY &amp; REST</p><h3>Tunnel-to-Nest</h3><p>One washable soft form that opens from a hideaway tunnel into a cozy nap nest.</p><span class="detail-link">VIEW DETAILS →</span></a></article><article class="design-card"><a href="/meowpals-six-piece-bell-ball-set.html"><div class="design-image"><img src="/meowpals-toy-set.webp" alt="Six-Piece Bell Ball Set Meowpals product concept" loading="lazy" width="1024" height="1024"></div><p class="eyebrow">PLAY</p><h3>Six-Piece Bell Ball Set</h3><p>A small colorful toy wardrobe with rolling balls, a bell ball, a spring, and soft shapes.</p><span class="detail-link">VIEW DETAILS →</span></a></article><article class="design-card"><a href="/meowpals-press-clear-brush.html"><div class="design-image"><img src="/meowpals-self-cleaning-brush.webp" alt="Press-Clear Brush Meowpals product concept" loading="lazy" width="1024" height="1024"></div><p class="eyebrow">COAT CARE</p><h3>Press-Clear Brush</h3><p>A self-cleaning brush with a quiet release plate and rounded pins for calmer grooming.</p><span class="detail-link">VIEW DETAILS →</span></a></article><article class="design-card"><a href="/meowpals-zip-off-cloud-mat.html"><div class="design-image"><img src="/meowpals-washable-mat.webp" alt="Zip-Off Cloud Mat Meowpals product concept" loading="lazy" width="1024" height="1024"></div><p class="eyebrow">PLAY &amp; REST</p><h3>Zip-Off Cloud Mat</h3><p>A quilted cat mat with a detachable, washable cover that keeps everyday resting easy.</p><span class="detail-link">VIEW DETAILS →</span></a></article><article class="design-card"><a href="/meowpals-quiet-entry-litter-box.html"><div class="design-image"><img src="/meowpals-litter-box.webp" alt="Quiet-Entry Litter Box Meowpals product concept" loading="lazy" width="1024" height="1024"></div><p class="eyebrow">LITTER CARE</p><h3>Quiet-Entry Litter Box</h3><p>A rounded enclosed box with a removable hood, carry handle, and pull-out washable tray.</p><span class="detail-link">VIEW DETAILS →</span></a></article><article class="design-card"><a href="/meowpals-catch-carry-mat.html"><div class="design-image"><img src="/meowpals-litter-mat.webp" alt="Catch &amp; Carry Mat Meowpals product concept" loading="lazy" width="1024" height="1024"></div><p class="eyebrow">LITTER CARE</p><h3>Catch &amp; Carry Mat</h3><p>A two-layer honeycomb mat with a removable tray that keeps litter close to the box.</p><span class="detail-link">VIEW DETAILS →</span></a></article><article class="design-card"><a href="/design-bloom-lick-feeder.html"><div class="design-image"><img src="/design-bloom-lick-feeder.png" alt="Bloom Lick Feeder design visualization" loading="lazy"></div><p class="eyebrow">FEED</p><h3>Bloom Lick Feeder</h3><p>A flower-shaped feeding concept with a textured center, a handheld form and a clear hinged cover.</p><span class="detail-link">VIEW DETAILS →</span></a></article><article class="design-card"><a href="/design-pull-pick-bags.html"><div class="design-image"><img src="/design-pull-pick-bags.png" alt="Pull &amp; Pick Clean-up Bags design visualization" loading="lazy"></div><p class="eyebrow">CLEAN</p><h3>Pull &amp; Pick Clean-up Bags</h3><p>A pull-out clean-up bag concept with carry handles and an illustrated honeycomb-style base.</p><span class="detail-link">VIEW DETAILS →</span></a></article><article class="design-card"><a href="/design-drawer-scratch-pad.html"><div class="design-image"><img src="/design-drawer-scratch-pad.png" alt="Drawer Scratch Pad design visualization" loading="lazy"></div><p class="eyebrow">PLAY &amp; REST</p><h3>Drawer Scratch Pad</h3><p>A low-profile scratching pad concept with a framed insert and a pull-out tray for loose debris.</p><span class="detail-link">VIEW DETAILS →</span></a></article><article class="design-card"><a href="/design-modular-cat-living.html"><div class="design-image"><img src="/design-modular-cat-living.png" alt="Modular Cat Living — Neutral design visualization" loading="lazy"></div><p class="eyebrow">CLIMB &amp; REST</p><h3>Modular Cat Living — Neutral</h3><p>A furniture-style cat living concept combining raised perches, hideaways, suspended resting areas and side steps.</p><span class="detail-link">VIEW DETAILS →</span></a></article><article class="design-card"><a href="/design-pastel-cat-living.html"><div class="design-image"><img src="/design-pastel-cat-living.png" alt="Modular Cat Living — Pastel design visualization" loading="lazy"></div><p class="eyebrow">CLIMB &amp; REST</p><h3>Modular Cat Living — Pastel</h3><p>A light wood-look cat living concept with pastel accents, elevated platforms, a bridge and cozy hideaways.</p><span class="detail-link">VIEW DETAILS →</span></a></article></section>
 <div id="catalog-empty" class="shell catalog-empty" hidden>
@@ -73,35 +94,98 @@
   const showAllButton = document.getElementById('catalog-show-all');
   const count = document.getElementById('catalog-result-count');
   const empty = document.getElementById('catalog-empty');
+  const savedToggle = document.getElementById('catalog-saved-toggle');
+  const savedCount = document.getElementById('catalog-saved-count');
+  const storageNote = document.getElementById('catalog-storage-note');
   const normalize = (value) => value.normalize('NFKD').toLowerCase()
     .replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ')
     .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   const entries = Array.from(grid.querySelectorAll('.design-card'), (card) => ({
     card,
+    id: new URL(card.querySelector('a').getAttribute('href'), window.location.href).pathname.replace(/\.html$/, '').replace(/\/$/, ''),
+    name: card.querySelector('h3').textContent.trim(),
     text: normalize(`${card.querySelector('h3').textContent} ${card.querySelector('.eyebrow').textContent}`)
   }));
+  const key = 'maopapa.saved-designs.v1';
+  const knownIds = new Set(entries.map((entry) => entry.id));
+  let saved = new Set();
+  let storageAvailable = true;
+  let savedOnly = false;
   let timer;
   let composing = false;
+  const markUnavailable = () => {
+    storageAvailable = false;
+    storageNote.textContent = 'Browser storage is unavailable. Your selections will last only while this page stays open.';
+  };
+  const readSaved = () => {
+    try {
+      const raw = window.localStorage.getItem(key);
+      const value = raw === null ? [] : JSON.parse(raw);
+      return new Set(Array.isArray(value) ? value.filter((id) => typeof id === 'string' && knownIds.has(id)) : []);
+    } catch (error) {
+      if (error instanceof SyntaxError) return new Set();
+      markUnavailable();
+      return saved;
+    }
+  };
+  const persist = () => {
+    if (!storageAvailable) return;
+    try {
+      if (saved.size) window.localStorage.setItem(key, JSON.stringify(Array.from(saved)));
+      else window.localStorage.removeItem(key);
+    } catch (_) {
+      markUnavailable();
+    }
+  };
   const filter = () => {
     const terms = normalize(input.value).split(' ').filter(Boolean);
     let visible = 0;
     for (const entry of entries) {
-      const matches = terms.every((term) => entry.text.includes(term));
+      const matches = (!savedOnly || saved.has(entry.id)) && terms.every((term) => entry.text.includes(term));
       entry.card.hidden = !matches;
       if (matches) visible += 1;
+      const isSaved = saved.has(entry.id);
+      entry.button.textContent = isSaved ? 'Saved · Remove' : 'Save design';
+      entry.button.setAttribute('data-saved', String(isSaved));
+      entry.button.setAttribute('aria-label', isSaved ? `Remove ${entry.name} from saved designs` : `Save ${entry.name}`);
     }
-    count.textContent = terms.length
-      ? `${visible} of ${entries.length} designs match your search`
-      : `${entries.length} designs`;
-    grid.setAttribute('aria-label', terms.length ? `${visible} matching designs` : `All ${entries.length} design products`);
+    const total = savedOnly ? saved.size : entries.length;
+    const noun = savedOnly ? 'saved designs' : 'designs';
+    count.textContent = terms.length ? `${visible} of ${total} ${noun} match your search` : `${total} ${noun}`;
+    grid.setAttribute('aria-label', `${visible} ${savedOnly ? 'saved' : 'matching'} design products`);
+    savedCount.textContent = `${saved.size} saved`;
+    savedToggle.textContent = 'Saved designs only';
+    savedToggle.setAttribute('aria-pressed', String(savedOnly));
     empty.hidden = visible !== 0;
+    empty.querySelector('h2').textContent = savedOnly && saved.size === 0 ? 'No saved designs yet.' : 'No matching designs.';
+    empty.querySelector('p').textContent = savedOnly && saved.size === 0
+      ? 'Browse the collection and choose Save design on any card.'
+      : savedOnly ? 'Try another search or browse all designs.' : 'Try a name or category, such as “comb” or “play”.';
     clearButton.disabled = input.value.length === 0;
+    if (entries.some((entry) => entry.card.hidden && entry.card.contains(document.activeElement))) {
+      savedToggle.focus();
+    }
   };
+  saved = readSaved();
+  for (const entry of entries) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'catalog-save-button';
+    entry.button = button;
+    entry.card.appendChild(button);
+    button.addEventListener('click', () => {
+      if (storageAvailable) saved = readSaved();
+      if (saved.has(entry.id)) saved.delete(entry.id);
+      else saved.add(entry.id);
+      persist();
+      filter();
+    });
+  }
   const update = () => {
     clearTimeout(timer);
     if (!composing) timer = setTimeout(filter, 150);
   };
-  const reset = () => {
+  const resetSearch = () => {
     clearTimeout(timer);
     composing = false;
     input.value = '';
@@ -113,10 +197,17 @@
   input.addEventListener('compositionstart', () => { composing = true; clearTimeout(timer); });
   input.addEventListener('compositionend', () => { composing = false; update(); });
   form.addEventListener('submit', (event) => { event.preventDefault(); clearTimeout(timer); if (!composing) filter(); });
-  clearButton.addEventListener('click', reset);
-  showAllButton.addEventListener('click', reset);
+  clearButton.addEventListener('click', resetSearch);
+  showAllButton.addEventListener('click', () => { savedOnly = false; resetSearch(); });
+  savedToggle.addEventListener('click', () => { savedOnly = !savedOnly; clearTimeout(timer); filter(); });
+  window.addEventListener('storage', (event) => {
+    if (!storageAvailable || (event.key !== key && event.key !== null)) return;
+    saved = readSaved();
+    filter();
+  });
   filter();
   panel.hidden = false;
 })();
 </script>
 </body></html>
+
