@@ -33,6 +33,32 @@
   #catalog-saved-toggle[aria-pressed="false"] { background: transparent; color: #292721; }
   .catalog-save-button:focus-visible { outline: 2px solid #675444; outline-offset: 4px; }
 </style>
+<style>
+  /* Daily module 2026-12-06: compare existing design concepts. */
+  .catalog-comparison[hidden], .catalog-comparison [hidden], .catalog-compare-link[hidden] { display: none !important; }
+  .catalog-comparison { padding-bottom: 36px; scroll-margin-top: 20px; }
+  .catalog-comparison h2 { font-size: 1.5rem; margin: 0 0 12px; }
+  .catalog-comparison p { max-width: 760px; font-size: .875rem; line-height: 1.7; color: #57534e; margin: 10px 0; }
+  .catalog-comparison-actions { display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap; margin: 16px 0; }
+  .catalog-comparison-actions p { margin: 0; color: #292721; font-weight: 500; }
+  .catalog-comparison button, .catalog-compare-button { min-height: 48px; padding: 12px 18px; border: 1px solid #898173; border-radius: 0; background: transparent; color: #292721; font: inherit; font-size: .875rem; cursor: pointer; }
+  .catalog-compare-button { display: block; margin-top: 10px; }
+  .catalog-compare-button[aria-pressed="true"] { background: #292721; border-color: #292721; color: #fff; }
+  .catalog-comparison button:disabled, .catalog-compare-button[aria-disabled="true"] { border-color: #b5aea2; color: #625b50; background: #ece9e2; cursor: default; }
+  .catalog-compare-link { display: inline-flex; align-items: center; min-height: 48px; margin-top: 4px; font-size: .875rem; text-decoration: underline; text-underline-offset: 4px; }
+  .catalog-comparison button:focus-visible, .catalog-compare-button:focus-visible, .catalog-comparison [tabindex]:focus, .catalog-compare-link:focus-visible { outline: 2px solid #675444; outline-offset: 4px; }
+  .catalog-comparison-scroll { max-width: 100%; overflow-x: auto; border: 1px solid #ded7cc; }
+  .catalog-comparison table { width: 100%; border-collapse: collapse; font-size: .875rem; line-height: 1.7; }
+  .catalog-comparison caption { padding: 16px; text-align: left; color: #57534e; }
+  .catalog-comparison th, .catalog-comparison td { padding: 16px; border-top: 1px solid #ded7cc; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+  .catalog-comparison th { font-weight: 500; }
+  .catalog-comparison th[scope="row"], .catalog-comparison thead th:first-child { min-width: 136px; width: 136px; background: #ece9e2; }
+  .catalog-comparison th[scope="col"], .catalog-comparison td { min-width: 196px; }
+  .catalog-comparison th a { display: block; text-decoration: underline; text-underline-offset: 4px; }
+  .catalog-comparison th button { margin-top: 12px; }
+  .catalog-comparison td { color: #57534e; }
+  @media (max-width: 480px) { .catalog-comparison th, .catalog-comparison td { padding: 12px; } }
+</style>
 </head><body id="page-top"><header class="shell header"><a class="wordmark" href="/">MAOPAPA</a><nav aria-label="Main navigation"><a href="/#shop">SHOP ESSENTIALS</a><a href="/design-collection.html">MEOWPALS COLLECTION</a></nav></header><main><section class="shell collection-intro"><p class="eyebrow">MEOWPALS / THE DESIGN COLLECTION</p><h1>Little rituals.<br>A little more joy.</h1><p class="intro">Twenty thoughtful designs for meals, grooming, play and a calmer home.</p><p class="status">Design previews · Not available for purchase yet.</p></section>
 <!-- Daily module 2026-12-01: search the existing design collection. -->
 <section id="catalog-search" class="shell catalog-search" aria-labelledby="catalog-search-title" hidden>
@@ -61,6 +87,21 @@
   <p>Try a name or category, such as “comb” or “play”.</p>
   <button id="catalog-show-all" type="button">Show all designs</button>
 </div>
+<!-- Comparison controls are shown only after their independent script initializes. -->
+<section id="design-comparison" class="shell catalog-comparison" aria-labelledby="catalog-comparison-title" hidden>
+  <h2 id="catalog-comparison-title" tabindex="-1">Compare design ideas.</h2>
+  <p id="catalog-comparison-help">Choose Compare design on up to three cards. Your comparison stays here while you search or view saved designs, and clears when you reload this page.</p>
+  <p id="catalog-comparison-note">These are design previews, not available for purchase. Concept descriptions below repeat the collection's design intent; material and performance wording is unverified. Dimensions, final materials and price are pending confirmation.</p>
+  <div class="catalog-comparison-actions">
+    <p id="catalog-comparison-count" role="status" aria-live="polite" aria-atomic="true">0 of 3 selected. Choose two designs to start comparing.</p>
+    <button id="catalog-comparison-clear" type="button" disabled>Clear comparison</button>
+  </div>
+  <p id="catalog-comparison-empty">Select designs above to see their categories and concept descriptions together.</p>
+  <p id="catalog-comparison-scroll-hint" hidden>On smaller screens, scroll the table sideways to see every selected design.</p>
+  <div id="catalog-comparison-scroll" class="catalog-comparison-scroll" role="region" aria-label="Selected design comparison" aria-describedby="catalog-comparison-scroll-hint catalog-comparison-note" tabindex="0" hidden>
+    <table id="catalog-comparison-table"></table>
+  </div>
+</section>
 </main>
 <!-- MAOPAPA shared footer: update this block consistently across storefront pages. -->
 <footer class="mp-footer" id="site-footer" aria-label="MAOPAPA information and social links">
@@ -206,6 +247,133 @@
     filter();
   });
   filter();
+  panel.hidden = false;
+})();
+</script>
+<script>
+(() => {
+  const panel = document.getElementById('design-comparison');
+  const grid = document.getElementById('catalog-results');
+  const table = document.getElementById('catalog-comparison-table');
+  const scroll = document.getElementById('catalog-comparison-scroll');
+  const hint = document.getElementById('catalog-comparison-scroll-hint');
+  const status = document.getElementById('catalog-comparison-count');
+  const empty = document.getElementById('catalog-comparison-empty');
+  const clear = document.getElementById('catalog-comparison-clear');
+  const heading = document.getElementById('catalog-comparison-title');
+  if (!panel || !grid || !table || !scroll || !hint || !status || !empty || !clear || !heading) return;
+  const entries = Array.from(grid.querySelectorAll('.design-card'), (card) => {
+    const link = card.querySelector('a');
+    const name = card.querySelector('h3');
+    const category = card.querySelector('.eyebrow');
+    const description = card.querySelector('p:not(.eyebrow)');
+    return link && name && category && description ? {
+      card, href: link.getAttribute('href'), name: name.textContent.trim(),
+      category: category.textContent.trim(), description: description.textContent.trim()
+    } : null;
+  }).filter(Boolean);
+  if (!entries.length) return;
+  const selected = new Set();
+  const maximum = 3;
+  const make = (tag, text) => {
+    const element = document.createElement(tag);
+    if (text !== undefined) element.textContent = text;
+    return element;
+  };
+  const render = (message = '') => {
+    const chosen = Array.from(selected);
+    for (const entry of entries) {
+      const active = selected.has(entry);
+      entry.button.setAttribute('aria-pressed', String(active));
+      entry.button.setAttribute('aria-disabled', String(!active && selected.size === maximum));
+      entry.jump.hidden = !active;
+    }
+    const guidance = chosen.length < 2 ? ' Choose ' + (chosen.length ? 'one more design' : 'two designs') + ' to start comparing.'
+      : chosen.length === maximum ? ' Limit reached; remove a design to choose another.' : '';
+    status.textContent = `${message}${chosen.length} of ${maximum} selected.${guidance}`;
+    clear.disabled = chosen.length === 0;
+    empty.hidden = chosen.length !== 0;
+    scroll.hidden = hint.hidden = chosen.length === 0;
+    table.textContent = '';
+    if (!chosen.length) return;
+    table.appendChild(make('caption', 'Selected concept previews — specifications are pending confirmation.'));
+    const head = make('thead');
+    const headRow = make('tr');
+    const label = make('th', 'Design information');
+    label.setAttribute('scope', 'col');
+    headRow.appendChild(label);
+    chosen.forEach((entry, index) => {
+      const cell = make('th');
+      cell.setAttribute('scope', 'col');
+      const link = make('a', entry.name);
+      link.setAttribute('href', entry.href);
+      cell.appendChild(link);
+      const remove = make('button', 'Remove');
+      remove.type = 'button';
+      remove.setAttribute('aria-label', `Remove ${entry.name} from comparison`);
+      remove.addEventListener('click', () => {
+        selected.delete(entry);
+        render(`Removed ${entry.name}. `);
+        const remaining = table.querySelectorAll('button');
+        if (remaining.length) remaining[Math.min(index, remaining.length - 1)].focus();
+        else heading.focus();
+      });
+      cell.appendChild(remove);
+      headRow.appendChild(cell);
+    });
+    head.appendChild(headRow);
+    table.appendChild(head);
+    const body = make('tbody');
+    for (const [label, value] of [
+      ['Category', (entry) => entry.category],
+      ['Concept description (unverified)', (entry) => entry.description],
+      ['Dimensions', () => 'Pending confirmation'],
+      ['Final materials', () => 'Pending confirmation'],
+      ['Price', () => 'Pending confirmation'],
+      ['Availability', () => 'Design preview · Not available for purchase yet.']
+    ]) {
+      const row = make('tr');
+      const title = make('th', label);
+      title.setAttribute('scope', 'row');
+      row.appendChild(title);
+      for (const entry of chosen) row.appendChild(make('td', value(entry)));
+      body.appendChild(row);
+    }
+    table.appendChild(body);
+  };
+  for (const entry of entries) {
+    const button = make('button', 'Compare design');
+    button.type = 'button';
+    button.className = 'catalog-compare-button';
+    button.setAttribute('aria-label', `Compare design: ${entry.name}`);
+    button.setAttribute('aria-controls', 'design-comparison');
+    button.setAttribute('aria-describedby', 'catalog-comparison-count');
+    button.addEventListener('click', () => {
+      if (selected.has(entry)) {
+        selected.delete(entry);
+        render(`Removed ${entry.name}. `);
+      } else if (selected.size < maximum) {
+        selected.add(entry);
+        render(`Added ${entry.name}. `);
+      } else {
+        status.textContent = '3 of 3 selected. Remove a design from the comparison before adding another.';
+      }
+    });
+    const jump = make('a', 'View comparison');
+    jump.className = 'catalog-compare-link';
+    jump.setAttribute('href', '#design-comparison');
+    jump.addEventListener('click', () => { heading.focus(); });
+    entry.button = button;
+    entry.jump = jump;
+    entry.card.appendChild(button);
+    entry.card.appendChild(jump);
+  }
+  clear.addEventListener('click', () => {
+    selected.clear();
+    render('Comparison cleared. ');
+    heading.focus();
+  });
+  render();
   panel.hidden = false;
 })();
 </script>
