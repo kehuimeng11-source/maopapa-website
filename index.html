@@ -115,7 +115,7 @@
             <p class="mb-6 text-[10px] font-medium tracking-[0.18em] text-clay">MADE FOR LIFE TOGETHER</p>
             <h1 class="max-w-md text-4xl font-medium leading-[1.08] tracking-[-0.045em] sm:text-5xl lg:text-6xl">The good life,<br />shared daily.</h1>
             <p class="mt-6 max-w-sm text-sm leading-6 text-stone-600 sm:text-base">Considered essentials for cats and dogs — designed to feel at home in yours.</p>
-            <a href="#shop" class="mt-9 inline-flex w-fit items-center gap-3 border-b border-ink pb-2 text-xs font-semibold tracking-[0.12em] transition hover:border-clay hover:text-clay">SHOP THE EDIT <span aria-hidden="true">→</span></a>
+            <a href="#shop" class="mt-9 inline-flex w-fit items-center gap-3 border-b border-ink pb-2 text-xs font-semibold tracking-[0.12em] transition hover:border-clay hover:text-clay">EXPLORE THE EDIT <span aria-hidden="true">→</span></a>
           </div>
           <div id="hero-carousel" class="relative min-h-[360px] overflow-hidden sm:min-h-[470px] lg:min-h-full" aria-roledescription="carousel" aria-label="Cats and dogs at home">
             <!-- Versioned URLs ensure visitors receive the current hero assets after an image refresh. -->
@@ -127,12 +127,20 @@
         </div>
       </section>
 
+      <!-- Ordering status: the current store is a preview, not an active checkout. -->
+      <aside id="ordering-status-notice" class="mx-auto max-w-7xl px-5 pb-7 sm:px-8 lg:px-12" aria-label="Current ordering status">
+        <div class="border border-oat bg-cream px-5 py-4 text-sm leading-6 text-stone-600">
+          <p><strong class="font-semibold text-ink">Online checkout is not available.</strong> Product images and displayed prices are previews. Adding to the bag does not place an order.</p>
+          <a href="order-guide.html#ordering-status" class="inline-flex min-h-12 items-center font-medium text-ink underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Read the ordering status guide</a>
+        </div>
+      </aside>
+
       <!-- Trust strip establishes the start of the page below the hero. -->
       <section class="border-y border-oat" aria-label="Brand principles">
         <div class="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-oat px-5 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-8 lg:px-12">
           <p class="py-5 text-center text-[10px] font-medium tracking-[0.13em]">FOR CATS &amp; DOGS</p>
           <p class="py-5 text-center text-[10px] font-medium tracking-[0.13em]">DESIGNED TO LAST</p>
-          <p class="py-5 text-center text-[10px] font-medium tracking-[0.13em]">SHIPPED WITH CARE</p>
+          <p class="py-5 text-center text-[10px] font-medium tracking-[0.13em]">DESIGN PREVIEWS</p>
         </div>
       </section>
 
@@ -204,7 +212,7 @@
           <article class="group">
             <div class="relative aspect-[4/5] overflow-hidden bg-[#e7e2d9]">
               <img class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.025]" src="assets/hero-dog-v2.jpg" alt="A cream dog bed in a warm room" loading="lazy" />
-              <p class="absolute left-3 top-3 bg-cream px-2.5 py-1 text-[9px] font-medium tracking-[0.13em]">BESTSELLER</p>
+              <p class="absolute left-3 top-3 bg-cream px-2.5 py-1 text-[9px] font-medium tracking-[0.13em]">DESIGN PREVIEW</p>
               <button class="quick-add absolute bottom-3 left-3 right-3 translate-y-12 bg-ink px-4 py-3 text-[10px] font-semibold tracking-[0.14em] text-white opacity-0 transition duration-300 hover:bg-clay group-hover:translate-y-0 group-hover:opacity-100" type="button" data-product="The Nest Bed" data-price="98">QUICK ADD</button>
             </div>
             <div class="flex justify-between gap-4 pt-4"><div><h3 class="text-sm font-medium">The Nest Bed</h3><p class="mt-1 text-xs text-stone-500">Sand</p></div><p class="text-sm">$98</p></div>
@@ -336,7 +344,7 @@
       </div>
       <div class="border-t border-oat pt-5">
         <div class="mb-4 flex justify-between text-sm"><span>Subtotal</span><strong id="bag-subtotal" class="font-medium">$0</strong></div>
-        <p class="mb-5 text-xs leading-5 text-stone-500">Bag preview only. Online checkout is not available yet.</p>
+        <p class="mb-5 text-xs leading-5 text-stone-500">Bag preview only. Online checkout is not available yet. Adding items does not place an order or reserve stock.</p>
         <a href="order-guide.html" class="block w-full bg-ink px-4 py-4 text-center text-[10px] font-semibold tracking-[0.15em] text-white transition hover:bg-clay">VIEW ORDER GUIDE</a>
       </div>
     </aside>

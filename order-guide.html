@@ -3,24 +3,68 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="A clear, simple guide to choosing a Maopapa essential." />
+    <meta name="description" content="Understand MAOPAPA design previews, product questions and ordering status. Online purchasing is not open yet." />
     <title>Before you order — Maopapa</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif']},colors:{ink:'#282521',oat:'#F5F2EC',clay:'#8A725B',mist:'#DED8CF'}}}};</script>
   <link rel="stylesheet" href="site-footer.css" />
+<style>
+  #ordering-status, #purchase-details { scroll-margin-top: 24px; }
+  main a:focus-visible, main summary:focus-visible { outline: 2px solid #675444; outline-offset: 4px; }
+  main a { overflow-wrap: anywhere; }
+  .ordering-notice { line-height: 1.7; }
+</style>
 </head>
   <body id="page-top" class="min-h-screen bg-oat font-sans text-ink antialiased">
-    <header class="border-b border-stone-300/70"><div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-5 lg:px-8"><a href="index.html" class="text-lg font-semibold tracking-[0.18em]">MAOPAPA</a><a href="essentials.html" class="text-sm font-medium underline decoration-stone-400 underline-offset-4">Shop essentials</a></div></header>
+    <header class="border-b border-stone-300/70"><div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-5 lg:px-8"><a href="index.html" class="text-lg font-semibold tracking-[0.18em]">MAOPAPA</a><a href="essentials.html" class="text-sm font-medium underline decoration-stone-400 underline-offset-4">Browse essentials</a></div></header>
     <main>
-      <section class="mx-auto max-w-4xl px-6 pb-12 pt-16 text-center lg:pb-16 lg:pt-24"><p class="text-xs font-semibold uppercase tracking-[0.2em] text-clay">A little clarity</p><h1 class="mx-auto mt-5 max-w-2xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">The useful details, before you decide.</h1><p class="mx-auto mt-5 max-w-xl text-base leading-7 text-stone-600">A thoughtful purchase should not need a leap of faith. We keep product information, care notes, and common questions easy to find.</p></section>
-      <section class="border-y border-stone-300/70 bg-white/40"><div class="mx-auto grid max-w-6xl gap-px bg-stone-300/70 px-6 sm:grid-cols-3 lg:px-8"><div class="bg-oat px-6 py-8"><p class="text-xs font-semibold uppercase tracking-[0.16em] text-clay">01</p><h2 class="mt-3 text-lg font-semibold">Know the object</h2><p class="mt-2 text-sm leading-6 text-stone-600">Start with the product page: materials, care, use, and any available finish or size choices.</p></div><div class="bg-oat px-6 py-8"><p class="text-xs font-semibold uppercase tracking-[0.16em] text-clay">02</p><h2 class="mt-3 text-lg font-semibold">Know the total</h2><p class="mt-2 text-sm leading-6 text-stone-600">Review delivery options and the final order total before placing an order.</p></div><div class="bg-oat px-6 py-8"><p class="text-xs font-semibold uppercase tracking-[0.16em] text-clay">03</p><h2 class="mt-3 text-lg font-semibold">Ask before buying</h2><p class="mt-2 text-sm leading-6 text-stone-600">If something is unclear, pause and check the answers before you add it to your bag.</p></div></div></section>
-      <section class="mx-auto max-w-3xl px-6 py-14 lg:py-20"><p class="text-xs font-semibold uppercase tracking-[0.18em] text-clay">Purchase notes</p><h2 class="mt-3 text-3xl font-semibold tracking-tight">Common questions, kept close.</h2><div class="mt-8 divide-y divide-stone-300/80 border-y border-stone-300/80">
-        <details class="group py-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-base font-medium">Where can I compare the essentials?<span class="text-xl font-normal text-clay group-open:hidden">+</span><span class="hidden text-xl font-normal text-clay group-open:block">−</span></summary><p class="max-w-xl pt-4 text-sm leading-6 text-stone-600">The Essentials page places the current edit together so you can compare the purpose and finish of each object before opening a product page.</p></details>
-        <details class="group py-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-base font-medium">What should I check on a product page?<span class="text-xl font-normal text-clay group-open:hidden">+</span><span class="hidden text-xl font-normal text-clay group-open:block">−</span></summary><p class="max-w-xl pt-4 text-sm leading-6 text-stone-600">Look for the intended use, care guidance, available options, and the price. Product-specific questions should always be answered on the page before checkout.</p></details>
-        <details class="group py-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-base font-medium">I still need help choosing.<span class="text-xl font-normal text-clay group-open:hidden">+</span><span class="hidden text-xl font-normal text-clay group-open:block">−</span></summary><p class="max-w-xl pt-4 text-sm leading-6 text-stone-600">Visit our FAQ for the current site answers, or return to the Journal for a closer look at the rituals behind each everyday essential.</p></details>
-      </div><div class="mt-10 flex flex-col gap-3 sm:flex-row"><a href="essentials.html" class="inline-flex min-h-12 items-center justify-center bg-ink px-6 text-sm font-medium text-white transition hover:bg-stone-700">Explore essentials</a><a href="faq.html" class="inline-flex min-h-12 items-center justify-center border border-stone-400 px-6 text-sm font-medium transition hover:bg-white">Visit FAQ</a></div></section>
+      <section id="ordering-status" class="mx-auto max-w-4xl px-6 pb-12 pt-16 text-center lg:pb-16 lg:pt-24" aria-labelledby="ordering-title">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-clay">Before you order</p>
+        <h1 id="ordering-title" class="mx-auto mt-5 max-w-2xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">Know what is ready.</h1>
+        <p class="mx-auto mt-5 max-w-xl text-base leading-7 text-stone-600">Explore the ideas, ask about a product, and check its status before making a purchase.</p>
+        <p class="ordering-notice mx-auto mt-7 max-w-2xl border border-stone-400 bg-white/50 px-6 py-5 text-sm leading-6"><strong>Online checkout is not available.</strong> This website currently offers product and design previews. Adding an item to the bag or sending a question does not place an order.</p>
+      </section>
+      <section class="border-y border-stone-300/70 bg-white/40" aria-label="Browsing, questions and purchasing">
+        <div class="mx-auto grid max-w-6xl gap-px bg-stone-300/70 px-6 sm:grid-cols-3 lg:px-8">
+          <article data-ordering-state="preview" class="bg-oat px-6 py-8">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-clay">01 · Design preview</p>
+            <h2 class="mt-3 text-lg font-semibold">Browse and compare</h2>
+            <p class="mt-2 text-sm leading-6 text-stone-600">Images and concept descriptions show design ideas. Final dimensions, materials, specifications and prices remain to be confirmed; a picture or displayed price does not establish stock or availability.</p>
+            <a href="design-collection.html" class="mt-4 inline-flex min-h-12 items-center text-sm font-medium underline underline-offset-4">Explore the design collection</a>
+          </article>
+          <article data-ordering-state="question" class="bg-oat px-6 py-8">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-clay">02 · Product question</p>
+            <h2 class="mt-3 text-lg font-semibold">Ask for clarification</h2>
+            <p class="mt-2 text-sm leading-6 text-stone-600">For a question about a design, include its name, page link and the detail you want to understand. An enquiry does not reserve stock, confirm a price or create an order.</p>
+            <a href="https://www.instagram.com/halomeowpals" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex min-h-12 items-center text-sm font-medium underline underline-offset-4">Find us on Instagram <span class="sr-only">(opens in a new tab)</span><span aria-hidden="true"> ↗</span></a>
+          </article>
+          <article data-ordering-state="purchase" class="bg-oat px-6 py-8">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-clay">03 · Purchasing</p>
+            <h2 class="mt-3 text-lg font-semibold">Not open yet</h2>
+            <p class="mt-2 text-sm leading-6 text-stone-600">A product is ready to buy only when its page explicitly confirms availability, includes the final product and delivery details, and offers an active checkout. Online purchasing is not open on this site.</p>
+            <a href="#purchase-details" class="mt-4 inline-flex min-h-12 items-center text-sm font-medium underline underline-offset-4">See what needs to be confirmed</a>
+          </article>
+        </div>
+      </section>
+      <section id="purchase-details" class="mx-auto max-w-3xl px-6 py-14 lg:py-20" aria-labelledby="purchase-details-title">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-clay">Purchase notes</p>
+        <h2 id="purchase-details-title" class="mt-3 text-3xl font-semibold tracking-tight">What to check before ordering.</h2>
+        <p class="mt-5 text-sm leading-6 text-stone-600">Before purchasing becomes available, the product page and checkout need to make these details clear:</p>
+        <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-stone-600">
+          <li>The exact product, options, dimensions, final materials and confirmed availability.</li>
+          <li>The final price and currency, delivery charges and any applicable taxes or fees.</li>
+          <li>Supported delivery destinations, dispatch information and delivery estimates.</li>
+          <li>The applicable return terms and a way to contact us about the order.</li>
+        </ul>
+        <div class="mt-8 divide-y divide-stone-300/80 border-y border-stone-300/80">
+          <details class="group py-5"><summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-6 text-base font-medium">Are the displayed prices final?<span class="text-xl font-normal text-clay group-open:hidden" aria-hidden="true">+</span><span class="hidden text-xl font-normal text-clay group-open:block" aria-hidden="true">−</span></summary><p class="max-w-xl pt-4 text-sm leading-6 text-stone-600">Displayed amounts are part of the current previews, not an active checkout offer. Final prices, availability and the full payable total must be confirmed before ordering opens.</p></details>
+          <details class="group py-5"><summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-6 text-base font-medium">Does adding to the bag place an order?<span class="text-xl font-normal text-clay group-open:hidden" aria-hidden="true">+</span><span class="hidden text-xl font-normal text-clay group-open:block" aria-hidden="true">−</span></summary><p class="max-w-xl pt-4 text-sm leading-6 text-stone-600">No. The bag is a preview. Adding, changing or removing an item does not make a payment, reserve stock, lock a price or generate an order.</p></details>
+          <details class="group py-5"><summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-6 text-base font-medium">Can I pre-order or get a delivery date?<span class="text-xl font-normal text-clay group-open:hidden" aria-hidden="true">+</span><span class="hidden text-xl font-normal text-clay group-open:block" aria-hidden="true">−</span></summary><p class="max-w-xl pt-4 text-sm leading-6 text-stone-600">Pre-orders are not open. Launch dates, shipping destinations, charges and delivery estimates are not confirmed. A product question is not a reservation or delivery commitment.</p></details>
+        </div>
+        <div class="mt-10 flex flex-col gap-3 sm:flex-row"><a href="design-collection.html" class="inline-flex min-h-12 items-center justify-center bg-ink px-6 text-sm font-medium text-white transition hover:bg-stone-700">Browse design previews</a><a href="faq.html" class="inline-flex min-h-12 items-center justify-center border border-stone-400 px-6 text-sm font-medium transition hover:bg-white">Visit FAQ</a></div>
+      </section>
     </main>
 <!-- MAOPAPA shared footer: update this block consistently across storefront pages. -->
 <footer class="mp-footer" id="site-footer" aria-label="MAOPAPA information and social links">
