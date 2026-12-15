@@ -334,7 +334,7 @@
 
     <!-- Module 03: slide-in shopping bag. It is intentionally checkout-free for this focused daily increment. -->
     <div id="bag-overlay" class="fixed inset-0 z-20 hidden bg-ink/30" aria-hidden="true"></div>
-    <aside id="bag-drawer" class="fixed inset-y-0 right-0 z-30 flex w-full max-w-md translate-x-full flex-col bg-cream p-6 shadow-2xl transition-transform duration-300 sm:p-8" role="dialog" aria-modal="true" aria-labelledby="bag-title" aria-hidden="true">
+    <aside id="bag-drawer" class="fixed inset-y-0 right-0 z-30 flex w-full max-w-md translate-x-full flex-col overflow-y-auto bg-cream p-6 shadow-2xl transition-transform duration-300 sm:p-8" role="dialog" aria-modal="true" aria-labelledby="bag-title" aria-hidden="true" inert>
       <div class="flex items-center justify-between border-b border-oat pb-5">
         <h2 id="bag-title" class="text-xl font-medium tracking-[-0.03em]">Your bag</h2>
         <button id="close-bag" class="grid h-8 w-8 place-items-center text-lg transition hover:text-clay" type="button" aria-label="Close bag">×</button>
@@ -427,19 +427,62 @@
         });
       };
 
-      const setBagOpen = (open) => {
+      let bagOpen = false;
+      let bagReturnFocus = bagButton;
+      let bagBackground = [];
+      let bagHadScrollLock = false;
+      const bagFocusables = () => [...bagDrawer.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+        .filter((element) => element.tabIndex >= 0 && !element.closest('[hidden], [inert]') && element.getClientRects().length);
+      const setBagOpen = (open, trigger = bagButton) => {
+        if (open === bagOpen) return;
+        bagOpen = open;
+        bagButton.setAttribute('aria-expanded', String(open));
         bagDrawer.classList.toggle('translate-x-full', !open);
         bagOverlay.classList.toggle('hidden', !open);
-        bagDrawer.setAttribute('aria-hidden', String(!open));
-        bagButton.setAttribute('aria-expanded', String(open));
-        document.body.classList.toggle('overflow-hidden', open);
-        if (open) closeBag.focus();
+        if (open) {
+          bagReturnFocus = trigger;
+          bagHadScrollLock = document.body.classList.contains('overflow-hidden');
+          bagDrawer.inert = false;
+          bagDrawer.setAttribute('aria-hidden', 'false');
+          bagDrawer.scrollTop = 0;
+          closeBag.focus({ preventScroll: true });
+          // Keep the rest of the page out of keyboard and assistive-technology navigation.
+          bagBackground = [...document.body.children].filter((element) => element !== bagDrawer && element !== bagOverlay && element.tagName !== 'SCRIPT' && !element.inert);
+          bagBackground.forEach((element) => { element.inert = true; });
+        } else {
+          bagBackground.forEach((element) => { element.inert = false; });
+          bagBackground = [];
+          (bagReturnFocus.isConnected ? bagReturnFocus : bagButton).focus({ preventScroll: true });
+          bagDrawer.inert = true;
+          bagDrawer.setAttribute('aria-hidden', 'true');
+        }
+        document.body.classList.toggle('overflow-hidden', open || bagHadScrollLock);
       };
 
-      bagButton.addEventListener('click', () => setBagOpen(true));
+      bagButton.addEventListener('click', (event) => setBagOpen(true, event.currentTarget));
       closeBag.addEventListener('click', () => setBagOpen(false));
       bagOverlay.addEventListener('click', () => setBagOpen(false));
-      document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setBagOpen(false); });
+      document.addEventListener('keydown', (event) => {
+        if (!bagOpen) return;
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          setBagOpen(false);
+        } else if (event.key === 'Tab') {
+          const focusables = bagFocusables();
+          const first = focusables[0] || closeBag;
+          const last = focusables[focusables.length - 1] || closeBag;
+          if (event.shiftKey && (document.activeElement === first || !bagDrawer.contains(document.activeElement))) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && (document.activeElement === last || !bagDrawer.contains(document.activeElement))) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+      });
+      document.addEventListener('focusin', (event) => {
+        if (bagOpen && !bagDrawer.contains(event.target)) closeBag.focus();
+      });
       document.querySelectorAll('.quick-add').forEach((button) => {
         button.addEventListener('click', () => {
           bag.push({ name: button.dataset.product, price: Number(button.dataset.price) });
@@ -452,9 +495,14 @@
       });
       bagItems.addEventListener('click', (event) => {
         if (!event.target.classList.contains('remove-item')) return;
-        bag.splice(Number(event.target.dataset.index), 1);
+        const removedIndex = Number(event.target.dataset.index);
+        bag.splice(removedIndex, 1);
         saveBag();
         renderBag();
+        if (bagOpen) {
+          const remaining = bagItems.querySelectorAll('.remove-item');
+          (remaining[removedIndex] || remaining[removedIndex - 1] || closeBag).focus();
+        }
       });
       renderBag();
       if (new URLSearchParams(window.location.search).get('bag') === '1') setBagOpen(true);
