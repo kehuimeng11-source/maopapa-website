@@ -34,6 +34,7 @@
       .hero-image { filter: saturate(.78) contrast(.96); }
       .hero-slide { opacity: 0; pointer-events: none; transition: opacity 700ms ease; }
       .hero-slide.is-active { opacity: 1; pointer-events: auto; }
+      @media (prefers-reduced-motion: reduce) { .hero-slide { transition: none; } }
     </style>
   <link rel="stylesheet" href="site-footer.css" />
   <style>
@@ -119,10 +120,11 @@
             <p class="mt-6 max-w-sm text-sm leading-6 text-stone-600 sm:text-base">Considered essentials for cats and dogs — designed to feel at home in yours.</p>
             <a href="#shop" class="mt-9 inline-flex w-fit items-center gap-3 border-b border-ink pb-2 text-xs font-semibold tracking-[0.12em] transition hover:border-clay hover:text-clay">EXPLORE THE EDIT <span aria-hidden="true">→</span></a>
           </div>
-          <div id="hero-carousel" class="relative min-h-[360px] overflow-hidden sm:min-h-[470px] lg:min-h-full" aria-roledescription="carousel" aria-label="Cats and dogs at home">
+          <div id="hero-carousel" class="relative min-h-[360px] overflow-hidden sm:min-h-[470px] lg:min-h-full" role="region" aria-roledescription="carousel" aria-label="Cats and dogs at home">
             <!-- Versioned URLs ensure visitors receive the current hero assets after an image refresh. -->
             <div class="hero-slide is-active absolute inset-0" data-hero-slide aria-hidden="false"><img class="hero-image h-full w-full object-cover" src="assets/hero-dog-v2.jpg?v=2" alt="Golden retriever resting in a linen bed in a warm, minimal home" /></div>
             <div class="hero-slide absolute inset-0" data-hero-slide aria-hidden="true"><img class="hero-image h-full w-full object-cover" src="assets/hero-cat-v2.jpg?v=2" alt="Grey and white cat sitting beside a ceramic bowl in a warm, minimal home" /></div>
+            <button id="hero-playback" class="absolute bottom-4 right-16 z-10 min-h-10 rounded-full bg-cream/90 px-3 text-[10px] font-semibold tracking-[0.08em] text-ink transition hover:bg-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink" type="button" aria-controls="hero-carousel" aria-label="Pause automatic slideshow" hidden>PAUSE</button>
             <div class="absolute bottom-5 left-5 z-10 flex gap-2"><button class="hero-dot h-2 w-7 bg-white" type="button" data-hero-to="0" aria-label="Show dog image" aria-current="true"></button><button class="hero-dot h-2 w-7 border border-white/80 bg-transparent" type="button" data-hero-to="1" aria-label="Show cat image" aria-current="false"></button></div>
             <button id="hero-next" class="absolute bottom-4 right-4 z-10 grid h-10 w-10 place-items-center rounded-full bg-cream/90 text-lg text-ink transition hover:bg-cream" type="button" aria-label="Next image">→</button>
           </div>
@@ -380,18 +382,71 @@
         mobileMenu.classList.add('hidden');
       }));
 
-      // Light, accessible hero carousel: users can choose a story, while the view advances gently in the background.
+      // Hero playback stays under the visitor's control, including reduced-motion preferences.
+      const heroCarousel = document.querySelector('#hero-carousel');
+      const heroPlayback = document.querySelector('#hero-playback');
       const heroSlides = [...document.querySelectorAll('[data-hero-slide]')];
       const heroDots = [...document.querySelectorAll('.hero-dot')];
+      const heroMotionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
       let activeHero = 0;
+      let heroPaused = heroMotionPreference.matches;
+      let heroTimer = null;
+      let heroHovered = false;
+      let heroFocused = false;
+      let heroExplicitPlay = false;
       const showHero = (index) => {
         activeHero = (index + heroSlides.length) % heroSlides.length;
         heroSlides.forEach((slide, slideIndex) => { const active = slideIndex === activeHero; slide.classList.toggle('is-active', active); slide.setAttribute('aria-hidden', String(!active)); });
         heroDots.forEach((dot, dotIndex) => { const active = dotIndex === activeHero; dot.classList.toggle('bg-white', active); dot.classList.toggle('border', !active); dot.classList.toggle('border-white/80', !active); dot.setAttribute('aria-current', String(active)); });
       };
-      document.querySelector('#hero-next').addEventListener('click', () => showHero(activeHero + 1));
-      heroDots.forEach((dot) => dot.addEventListener('click', () => showHero(Number(dot.dataset.heroTo))));
-      window.setInterval(() => showHero(activeHero + 1), 6500);
+      const syncHeroTimer = () => {
+        if (heroTimer !== null) window.clearInterval(heroTimer);
+        heroTimer = null;
+        if (!heroPaused && !document.hidden && heroSlides.length > 1 && (heroExplicitPlay || (!heroHovered && !heroFocused))) {
+          heroTimer = window.setInterval(() => showHero(activeHero + 1), 6500);
+        }
+      };
+      const renderHeroPlayback = () => {
+        heroPlayback.textContent = heroPaused ? 'PLAY' : 'PAUSE';
+        heroPlayback.setAttribute('aria-label', heroPaused ? 'Start automatic slideshow' : 'Pause automatic slideshow');
+        syncHeroTimer();
+      };
+      const pauseHero = () => {
+        heroPaused = true;
+        heroExplicitPlay = false;
+        renderHeroPlayback();
+      };
+      heroPlayback.addEventListener('click', () => {
+        heroPaused = !heroPaused;
+        // Explicit PLAY works even while the pointer and focus remain on the control.
+        heroExplicitPlay = !heroPaused;
+        renderHeroPlayback();
+      });
+      document.querySelector('#hero-next').addEventListener('click', () => { pauseHero(); showHero(activeHero + 1); });
+      heroDots.forEach((dot) => dot.addEventListener('click', () => { pauseHero(); showHero(Number(dot.dataset.heroTo)); }));
+      heroCarousel.addEventListener('mouseenter', () => { heroHovered = true; heroExplicitPlay = false; syncHeroTimer(); });
+      heroCarousel.addEventListener('mouseover', (event) => {
+        // Moving from PLAY onto a slide or another control restores hover suspension.
+        if (heroExplicitPlay && !heroPlayback.contains(event.target)) {
+          heroExplicitPlay = false;
+          syncHeroTimer();
+        }
+      });
+      heroCarousel.addEventListener('mouseleave', () => { heroHovered = false; heroExplicitPlay = false; syncHeroTimer(); });
+      heroCarousel.addEventListener('focusin', (event) => {
+        heroFocused = event.target !== heroPlayback;
+        if (heroFocused) heroExplicitPlay = false;
+        syncHeroTimer();
+      });
+      heroCarousel.addEventListener('focusout', (event) => {
+        heroFocused = heroCarousel.contains(event.relatedTarget) && event.relatedTarget !== heroPlayback;
+        if (!heroCarousel.contains(event.relatedTarget)) heroExplicitPlay = false;
+        syncHeroTimer();
+      });
+      document.addEventListener('visibilitychange', syncHeroTimer);
+      heroMotionPreference.addEventListener('change', (event) => { if (event.matches) pauseHero(); });
+      renderHeroPlayback();
+      heroPlayback.hidden = false;
 
       // The small local bag is shared with the clean-up product detail page.
       const bagKey = 'maopapa-bag-v1';
