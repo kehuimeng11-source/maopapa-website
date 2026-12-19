@@ -35,6 +35,9 @@
       .hero-slide { opacity: 0; pointer-events: none; transition: opacity 700ms ease; }
       .hero-slide.is-active { opacity: 1; pointer-events: auto; }
       @media (prefers-reduced-motion: reduce) { .hero-slide { transition: none; } }
+      /* Keep preview-card actions visible as soon as they receive keyboard focus. */
+      #shop .quick-add:focus { opacity: 1; transform: translateY(0); transition: none; }
+      #shop .quick-add:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
     </style>
   <link rel="stylesheet" href="site-footer.css" />
   <style>
