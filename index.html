@@ -356,6 +356,7 @@
         <h2 id="bag-title" class="text-xl font-medium tracking-[-0.03em]">Your bag</h2>
         <button id="close-bag" class="grid h-8 w-8 place-items-center text-lg transition hover:text-clay" type="button" aria-label="Close bag">×</button>
       </div>
+      <p id="bag-save-status" class="sticky top-0 z-10 mt-3 shrink-0 bg-cream py-2 text-xs leading-5 text-stone-600" role="status" aria-atomic="true"></p>
       <div id="bag-items" class="flex-1 py-6">
         <p id="empty-bag" class="pt-12 text-center text-sm leading-6 text-stone-500">Your bag is waiting for a good thing.</p>
       </div>
@@ -366,7 +367,7 @@
       </div>
     </aside>
 
-    <p id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-10 hidden -translate-x-1/2 bg-ink px-4 py-3 text-xs text-white shadow-lg" role="status"></p>
+    <p id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-10 hidden w-max max-w-[calc(100%-2rem)] -translate-x-1/2 bg-ink px-4 py-3 text-xs leading-5 text-white shadow-lg" role="status" aria-atomic="true"></p>
 
     <script>
       // Accessible mobile navigation: updates both visibility and ARIA state.
@@ -459,7 +460,6 @@
         if (Array.isArray(saved)) bag = saved.filter((item) => typeof item.name === 'string' && Number.isFinite(item.price) && item.price >= 0).slice(0, 100);
       } catch { /* A malformed saved bag simply starts empty. */ }
       const formatMoney = (amount) => `$${amount.toFixed(2)}`;
-      const saveBag = () => { try { localStorage.setItem(bagKey, JSON.stringify(bag)); } catch { /* Private browsing may block storage. */ } };
       const bagCount = document.querySelector('#bag-count');
       const toast = document.querySelector('#toast');
       const bagButton = document.querySelector('#bag-button');
@@ -469,6 +469,30 @@
       const bagItems = document.querySelector('#bag-items');
       const emptyBag = document.querySelector('#empty-bag');
       const bagSubtotal = document.querySelector('#bag-subtotal');
+      const bagSaveStatus = document.querySelector('#bag-save-status');
+      const updateBagStatusSpace = () => {
+        bagDrawer.style.scrollPaddingTop = `${bagSaveStatus.offsetHeight + 16}px`;
+      };
+      window.addEventListener('resize', updateBagStatusSpace);
+      const saveBag = () => {
+        let saved = false;
+        try {
+          localStorage.setItem(bagKey, JSON.stringify(bag));
+          saved = true;
+        } catch { /* Keep this page's selections available if storage is blocked or full. */ }
+        bagSaveStatus.textContent = saved
+          ? 'Your preview bag is saved on this device.'
+          : 'Your bag could not be saved on this device. Changes are temporary; reloading may lose additions or restore removals.';
+        updateBagStatusSpace();
+        return saved;
+      };
+      let toastTimeout;
+      const showToast = (message) => {
+        window.clearTimeout(toastTimeout);
+        toast.textContent = message;
+        toast.classList.remove('hidden');
+        toastTimeout = window.setTimeout(() => toast.classList.add('hidden'), 6000);
+      };
 
       const renderBag = () => {
         const subtotal = bag.reduce((total, item) => total + item.price, 0);
@@ -556,11 +580,11 @@
       document.querySelectorAll('.quick-add').forEach((button) => {
         button.addEventListener('click', () => {
           bag.push({ name: button.dataset.product, price: Number(button.dataset.price) });
-          saveBag();
+          const saved = saveBag();
           renderBag();
-          toast.textContent = `${button.dataset.product} added to bag`;
-          toast.classList.remove('hidden');
-          window.setTimeout(() => toast.classList.add('hidden'), 2200);
+          showToast(saved
+            ? `${button.dataset.product} saved to your preview bag.`
+            : `${button.dataset.product} added for this visit only. Your bag could not be saved on this device.`);
         });
       });
       bagItems.addEventListener('click', (event) => {
@@ -571,7 +595,9 @@
         renderBag();
         if (bagOpen) {
           const remaining = bagItems.querySelectorAll('.remove-item');
-          (remaining[removedIndex] || remaining[removedIndex - 1] || closeBag).focus();
+          const nextFocus = remaining[removedIndex] || remaining[removedIndex - 1] || closeBag;
+          nextFocus.focus();
+          nextFocus.scrollIntoView({ block: 'nearest' });
         }
       });
       renderBag();
