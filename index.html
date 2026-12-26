@@ -454,11 +454,17 @@
 
       // The small local bag is shared with the clean-up product detail page.
       const bagKey = 'maopapa-bag-v1';
+      const bagLimit = 100;
+      const bagReadMessage = 'Your saved bag could not be read. Nothing was changed. Please refresh and try again.';
       let bag = [];
+      let bagReadFailed = false;
       try {
-        const saved = JSON.parse(localStorage.getItem(bagKey) || '[]');
-        if (Array.isArray(saved)) bag = saved.filter((item) => typeof item.name === 'string' && Number.isFinite(item.price) && item.price >= 0).slice(0, 100);
-      } catch { /* A malformed saved bag simply starts empty. */ }
+        const raw = localStorage.getItem(bagKey);
+        const saved = raw === null ? [] : JSON.parse(raw);
+        if (!Array.isArray(saved)) throw new Error('Invalid saved bag');
+        // Keep every valid existing selection, including older bags above the new-addition limit.
+        bag = saved.filter((item) => item && typeof item.name === 'string' && item.name.trim() && Number.isFinite(item.price) && item.price >= 0);
+      } catch { bagReadFailed = true; }
       const formatMoney = (amount) => `$${amount.toFixed(2)}`;
       const bagCount = document.querySelector('#bag-count');
       const toast = document.querySelector('#toast');
@@ -579,6 +585,14 @@
       });
       document.querySelectorAll('.quick-add').forEach((button) => {
         button.addEventListener('click', () => {
+          if (bagReadFailed) {
+            showToast(bagReadMessage);
+            return;
+          }
+          if (bag.length >= bagLimit) {
+            showToast('Your preview bag has reached the 100-item limit. Remove items in BAG before adding more.');
+            return;
+          }
           bag.push({ name: button.dataset.product, price: Number(button.dataset.price) });
           const saved = saveBag();
           renderBag();
@@ -601,6 +615,11 @@
         }
       });
       renderBag();
+      if (bagReadFailed) {
+        emptyBag.textContent = 'Your saved bag is unavailable on this device.';
+        bagSaveStatus.textContent = bagReadMessage;
+        updateBagStatusSpace();
+      }
       if (new URLSearchParams(window.location.search).get('bag') === '1') setBagOpen(true);
     </script>
   </body>
